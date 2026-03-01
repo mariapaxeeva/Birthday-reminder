@@ -33,6 +33,34 @@ class BirthdayReminder {
             return month === todayMonth && day === todayDay;
         });
     }
+
+    getUpcomingBirthdays(daysAhead) {
+        if (this.friends.length === 0) return [];
+        
+        const today = new Date();
+        const todayMonth = today.getMonth() + 1;
+        const todayDay = today.getDate();
+        
+        // Функция для преобразования даты в день года
+        const dayOfYear = (month, day) => {
+            const date = new Date(2000, month - 1, day);
+            return Math.floor((date - new Date(2000, 0, 1)) / (24 * 60 * 60 * 1000));
+        };
+        
+        const todayDayOfYear = dayOfYear(todayMonth, todayDay);
+        
+        return this.friends.filter(friend => {
+            const [year, month, day] = friend.getBirthDate().split('-').map(Number);
+            const birthdayDayOfYear = dayOfYear(month, day);
+            
+            let diff = birthdayDayOfYear - todayDayOfYear;
+            if (diff < 0) {
+                diff += 365;
+            }
+            
+            return diff <= daysAhead;
+        });
+    }
 }
 
 module.exports = BirthdayReminder;
