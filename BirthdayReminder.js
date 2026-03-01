@@ -63,12 +63,17 @@ class BirthdayReminder {
     }
 
     findFriendsByName(searchName, exactMatch = false) {
-        // todo: реализовать позже
         if (this.friends.length === 0) return [];
-
-        return this.friends.filter(friend => 
-            friend.getName().toLowerCase() === searchName.toLowerCase()
-        );
+        
+        if (exactMatch) {
+            return this.friends.filter(friend => 
+                friend.getName().toLowerCase() === searchName.toLowerCase()
+            );
+        } else {
+            return this.friends.filter(friend => 
+                friend.getName().toLowerCase().includes(searchName.toLowerCase())
+            );
+        }
     }
 }
 
