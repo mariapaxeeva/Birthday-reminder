@@ -6,11 +6,15 @@ test('Friend класс должен быть создан', () => {
 });
 
 test('Класс Friend должен возвращать корректное имя', () => {
-    const friend = new Friend('Иван Иванов', '1990-05-15');
-    expect(friend.getName()).toBe('Иван Иванов');
+    const friend1 = new Friend('Иван Иванов', '1990-05-15');
+    const friend2 = new Friend('Марина Петрова', '1985-10-20');
+    
+    expect(friend1.getName()).toBe('Иван Иванов');
+    expect(friend2.getName()).toBe('Марина Петрова');
 });
 
 test('Класс Friend должен возвращать корректную дату рождения', () => {
     const friend = new Friend('Иван Иванов', '1990-05-15');
     expect(friend.getBirthDate()).toBe('1990-05-15');
 });
+
