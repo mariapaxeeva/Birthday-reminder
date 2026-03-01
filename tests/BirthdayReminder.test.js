@@ -13,7 +13,19 @@ const mockDate = (year, month, day) => {
     };
 };
 
+let consoleOutput = [];
+const originalLog = console.log;
+const mockLog = (output) => {
+    consoleOutput.push(output);
+};
+
+beforeEach(() => {
+    consoleOutput = [];
+    console.log = mockLog;
+});
+
 afterEach(() => {
+    console.log = originalLog;
     global.Date = Date;
 });
 
@@ -121,4 +133,35 @@ test('Класс BirthdayReminder должен искать друзей по и
     expect(foundFriends).toContain(friend1);
     expect(foundFriends).not.toContain(friend2);
     expect(foundFriends.length).toBe(1);
+});
+
+test('Класс BirthdayReminder должен уведомлять о сегодняшних ДР', () => {
+    mockDate(2026, 5, 15);
+    
+    const reminder = new BirthdayReminder();
+    const friend = new Friend('Иван Иванов', '1990-05-15');
+    
+    reminder.addFriend(friend);
+    reminder.checkAndNotifyBirthdays();
+
+    expect(consoleOutput[0]).toContain('   СЕГОДНЯ ДЕНЬ РОЖДЕНИЯ У');
+    expect(consoleOutput[0]).toMatch(/ИВАН ИВАНОВ/);
+    expect(consoleOutput[1]).toMatch(/Исполняется 36 лет/);
+    expect(consoleOutput[2]).toMatch(/Дата рождения: 1990-05-15/);
+    expect(consoleOutput[3]).toMatch(/Поздравьте своего друга/);
+});
+
+test('Класс BirthdayReminder не должен уведомлять, когда нет именниников', () => {
+    mockDate(2026, 6, 1);
+    
+    const reminder = new BirthdayReminder();
+    const friend1 = new Friend('Иван Иванов', '1990-05-15');
+    const friend2 = new Friend('Марина Петрова', '1985-10-20');
+    
+    reminder.addFriend(friend1);
+    reminder.addFriend(friend2);
+    
+    reminder.checkAndNotifyBirthdays();
+    
+    expect(consoleOutput.length).toBe(0);
 });
